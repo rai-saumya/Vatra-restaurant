@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-soot: #120e0c;
+  --color-char: #1e1815;
+  --color-ash: #d9d7d2;
+  --color-ember: #f0772c;
+  --color-flame: #ffb35c;
+  --color-glaze: #33443d;
+
+  --font-display: "Italiana", "Didot", serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-soot font-sans text-lg leading-relaxed text-ash antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 3px;
+  }
+  ::selection {
+    @apply bg-ember text-soot;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12;
+}
+
+@utility title {
+  @apply font-display text-balance;
+  font-size: clamp(2.75rem, 5.6vw, 5.25rem);
+  line-height: 1;
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center bg-ember px-7 py-3 leading-none font-semibold text-soot transition-colors hover:bg-flame;
+}
+
+@utility link {
+  @apply underline decoration-1 underline-offset-[6px] hover:decoration-2;
+}
+
+/* Doneness slider */
+.heat {
+  @apply h-10 w-full cursor-grab appearance-none bg-transparent active:cursor-grabbing;
+}
+.heat::-webkit-slider-runnable-track {
+  height: 2px;
+  background: currentColor;
+}
+.heat::-moz-range-track {
+  height: 2px;
+  background: currentColor;
+}
+.heat::-webkit-slider-thumb {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -14px;
+  border-radius: 50%;
+  background: var(--color-ember);
+}
+.heat::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-ember);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation: none !important;
+  }
+}
